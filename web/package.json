@@ -8,6 +8,7 @@
     "start": "next start -p ${PORT:-3456}"
   },
   "dependencies": {
+    "@core/design-system": "file:../../medos-africa/packages/design-system",
     "@neondatabase/serverless": "^1.1.0",
     "jose": "^5.9.6",
     "next": "16.2.6",

@@ -1,0 +1,8 @@
+/* AfriReg brand accent — Violet, per medos-africa/design-system/10-company-design-language.md.
+ * The only theming this product does — everything else derives from these primitives. */
+:root {
+  --accent-50: #f5f3ff; --accent-100: #ede9fe; --accent-200: #ddd6fe;
+  --accent-300: #c4b5fd; --accent-400: #a78bfa; --accent-500: #8b5cf6;
+  --accent-600: #7c3aed; --accent-700: #6d28d9; --accent-800: #5b21b6;
+  --accent-900: #4c1d95; --accent-950: #2e1065;
+}
