@@ -5,8 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/blog"],
-        disallow: ["/api/", "/dashboard", "/search", "/portfolio", "/alerts", "/billing"],
+        allow: "/",
+        disallow: ["/api/", "/dashboard", "/account", "/billing", "/admin"],
       },
     ],
     sitemap: "https://africaregulatory.com/sitemap.xml",

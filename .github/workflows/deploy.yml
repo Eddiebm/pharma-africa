@@ -28,6 +28,7 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           script: |
             cd /opt/afireg-web
+            ln -sf /etc/afireg/.env.local .env.local
             ~/.bun/bin/bun install
             ~/.bun/bin/bun run build
             /mnt/HC_Volume_105574622/node_modules/pm2/bin/pm2 restart afireg-web

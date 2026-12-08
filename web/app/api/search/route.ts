@@ -19,6 +19,7 @@ export async function GET(req: Request) {
   const q = (searchParams.get("q") || "").trim();
   const country = searchParams.get("country") || "";
   const status = searchParams.get("status") || "";
+  const productType = searchParams.get("type") || "";
   const expiryBefore = searchParams.get("expiry_before") || "";
   const expiryAfter = searchParams.get("expiry_after") || "";
   const page = Math.max(1, parseInt(searchParams.get("page") || "1"));
@@ -47,13 +48,14 @@ export async function GET(req: Request) {
   const rows = await sql`
     SELECT r.id, r.inn, r.brand_name, r.country_code, r.registration_no,
            r.holder, r.local_agent, r.status, r.expiry_date,
-           r.dosage_forms, r.source_url, r.last_verified,
+           r.dosage_forms, r.source_url, r.last_verified, r.product_type,
            COUNT(*) OVER() AS total_count
     FROM registrations r
     WHERE (r.inn ILIKE ${pattern} OR r.brand_name ILIKE ${pattern})
       AND r.source_type != 'alert'
       AND (${country} = '' OR r.country_code = ${country})
       AND (${status} = '' OR r.status = ${status})
+      AND (${productType} = '' OR r.product_type = ${productType})
       AND (${expiryBefore} = '' OR r.expiry_date <= NULLIF(${expiryBefore}, '')::date)
       AND (${expiryAfter} = '' OR r.expiry_date >= NULLIF(${expiryAfter}, '')::date)
     ORDER BY CASE r.status WHEN 'active' THEN 0 WHEN 'pending' THEN 1 ELSE 2 END,

@@ -22,6 +22,7 @@ const MARKETS: Record<string, { name: string; code: string; regulator: string; r
   zambia:        { name: "Zambia",         code: "ZM", regulator: "ZAMRA",   regulatorUrl: "https://www.zamra.co.zm",           slug: "zambia" },
   zimbabwe:      { name: "Zimbabwe",       code: "ZW", regulator: "MCAZ",    regulatorUrl: "https://www.mcaz.co.zw",            slug: "zimbabwe" },
   ethiopia:      { name: "Ethiopia",       code: "ET", regulator: "EFDA",    regulatorUrl: "https://www.efda.gov.et",           slug: "ethiopia" },
+  madagascar:    { name: "Madagascar",     code: "MG", regulator: "AGMED",   regulatorUrl: "https://agmed.mg",                  slug: "madagascar" },
 };
 
 type Stats = {
@@ -107,7 +108,7 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
     <div className="min-h-screen bg-gray-50">
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div>
+          <div className="flex flex-col">
             <Link href="/" className="text-xl font-bold text-gray-900 hover:text-blue-600 transition-colors">AfricaRegulatory</Link>
             <p className="text-xs text-gray-500">African Pharmaceutical Regulatory Intelligence</p>
           </div>
@@ -160,7 +161,7 @@ export default async function CountryPage({ params }: { params: Promise<{ countr
 
         {/* Search CTA */}
         <div className="bg-blue-50 border border-blue-100 rounded-xl p-6 mb-10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div>
+          <div className="flex flex-col">
             <p className="font-semibold text-gray-900">Search {market.name} registrations</p>
             <p className="text-sm text-gray-500 mt-0.5">Filter by drug name, INN, holder, or registration number</p>
           </div>

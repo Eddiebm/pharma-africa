@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w *)",
+      "Bash(curl -s https://africaregulatory.com*)",
+      "Bash(curl -s http://localhost:*)",
+      "Bash(curl -s http://127.0.0.1:*)",
+      "Bash(curl -s http://5.78.183.141*)",
+      "Bash(npm run build)",
+      "Bash(npm run build *)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(npx tsc --noEmit *)",
+      "Bash(vercel --version)",
+      "Bash(vercel ls)",
+      "Bash(vercel ls *)",
+      "mcp__5243ad01-ae3a-4907-9f8e-ae3419f9009d__search_threads",
+      "mcp__5243ad01-ae3a-4907-9f8e-ae3419f9009d__get_thread",
+      "mcp__5243ad01-ae3a-4907-9f8e-ae3419f9009d__list_labels",
+      "mcp__5243ad01-ae3a-4907-9f8e-ae3419f9009d__list_drafts",
+      "mcp__ccd_session__mark_chapter"
+    ]
+  }
+}

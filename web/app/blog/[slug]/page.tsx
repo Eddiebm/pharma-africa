@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div>
+          <div className="flex flex-col">
             <Link href="/" className="text-xl font-bold text-gray-900 hover:text-blue-600 transition-colors">AfriReg</Link>
             <p className="text-xs text-gray-500">African Pharmaceutical Regulatory Intelligence</p>
           </div>
